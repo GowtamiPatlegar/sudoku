@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sudoku Puzzle Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="theme-toggle" id="themeToggle">
+            <span class="theme-icon">🌙</span>
+        </div>
+
+        <header>
+            <h1>Sudoku Puzzle</h1>
+            <p class="subtitle">Test Your Logic Skills</p>
+        </header>
+
+        <div class="controls">
+            <div class="top-row">
+                <div class="difficulty-section">
+                    <label for="difficulty">Difficulty Level:</label>
+                    <select id="difficulty">
+                        <option value="easy">Easy</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">⏱️ Time:</span>
+                    <span id="timer" class="stat-value">00:00</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">❌ Mistakes:</span>
+                    <span id="mistakes" class="stat-value">0/3</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">💡 Hints:</span>
+                    <span id="hints" class="stat-value">3</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Status:</span>
+                    <span id="status" class="stat-value">Ready</span>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button id="hintBtn" class="btn btn-hint">💡 Hint</button>
+                <button id="newGameBtn" class="btn btn-primary">New Game</button>
+                <button id="solveBtn" class="btn btn-success">Solve</button>
+                <button id="resetBtn" class="btn btn-warning">Reset</button>
+            </div>
+        </div>
+
+        <div class="game-container">
+            <div id="sudokuGrid" class="sudoku-grid"></div>
+        </div>
+
+        <div class="footer">
+            <p>Fill the grid so that each row, column, and 3x3 box contains the numbers 1-9</p>
+        </div>
+    </div>
+
+    <!-- Victory Popup -->
+    <div id="victoryModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🎉 Congratulations! 🎉</h2>
+            </div>
+            <div class="modal-body">
+                <p class="victory-message">You solved the puzzle!</p>
+                <div class="victory-stats">
+                    <div class="victory-stat">
+                        <span class="victory-label">Time:</span>
+                        <span id="victoryTime" class="victory-value">00:00</span>
+                    </div>
+                    <div class="victory-stat">
+                        <span class="victory-label">Mistakes:</span>
+                        <span id="victoryMistakes" class="victory-value">0</span>
+                    </div>
+                    <div class="victory-stat">
+                        <span class="victory-label">Hints Used:</span>
+                        <span id="victoryHints" class="victory-value">0</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="closeVictoryBtn" class="btn btn-primary">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
